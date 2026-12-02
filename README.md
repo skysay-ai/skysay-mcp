@@ -1,6 +1,8 @@
-# Skysay plugin for Cursor and Grok Bot
+# Skysay MCP: phone numbers, calls and SMS for AI agents
 
 Give your agent a real phone number. With Skysay, an agent can check coverage, get a number, place AI voice calls, send SMS and read call results through Skysay's hosted MCP server. 100+ countries covered; channels vary by country and number type.
+
+This is the public connection package, not the hosted server's source code. [Set up the connection](https://skysay.ai/docs/mcp) or [check the Official MCP Registry entry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.skysay-ai%2Fskysay/versions/latest).
 
 ## What's included
 
@@ -15,8 +17,8 @@ No hooks, scripts, install steps, local processes or telemetry. No credentials a
 
 ## Connect
 
-1. Install **Skysay** from the marketplace (Cursor: Customize → Plugins; Grok Bot: Connect apps).
-2. When asked, authenticate. Skysay opens its own sign-in page (verified email code, or Google/GitHub). Review the client, workspace and permissions on the consent screen, then choose **Allow access**.
+1. In a client that supports remote MCP and OAuth, add a custom server named **Skysay** with the server URL below. This does not require a marketplace listing. For Claude's listed read-only connector or its full custom connection, see the [Claude guide](https://skysay.ai/docs/connect-claude). The **Skysay Caller** skill for Grok Bot is separate from a full connector listing.
+2. Sign in on Skysay's own page. Check the client, workspace and requested permissions; for a first read-only test, leave optional write and content permissions off.
 3. Ask the agent: "Use Skysay account_overview and summarise my workspace. Do not place calls or send SMS."
 
 | Setting | Value |
@@ -30,7 +32,7 @@ The default grant is read-only: workspace, agents, call metadata, coverage, numb
 
 ## Costs
 
-Connecting is free. Phone numbers, phone calls and SMS use purchased Skysay funds; the one-time $5 welcome credit only covers browser testing inside Skysay. See https://skysay.ai/pricing. The skill shows the expected cost and waits for your approval before any call, text, number request or top-up. That approval step is the assistant's behaviour, not something OAuth enforces, so review consent scopes carefully.
+Connecting is free. Number setup and rental, telephone calls and SMS use purchased Skysay funds. The one-time $5 welcome credit covers eligible authenticated browser calls and text to speech, not those paid phone services. See [pricing](https://skysay.ai/pricing). The bundled skill asks for approval before any call, text, number request or top-up. That is an instruction to the assistant, not a per-action guarantee from OAuth.
 
 ## Example prompts
 
@@ -53,7 +55,7 @@ Connecting is free. Phone numbers, phone calls and SMS use purchased Skysay fund
 - `.mcp.json`: the same remote OAuth MCP configuration for clients that read `.mcp.json`.
 - `plugin.json`: portable display metadata for the connection package.
 - `.claude-plugin/plugin.json` and `.grok-plugin/plugin.json`: client plugin metadata.
-- `server.json`: proposed Official MCP Registry metadata. Inclusion in this repository does **not** mean registry publication or marketplace approval.
+- `server.json`: connection metadata for the published Official MCP Registry entry, `io.github.skysay-ai/skysay`. Registry publication does not imply approval in a client's marketplace.
 
 Marketplace submission, marketplace approval and production service availability are separate.
 
