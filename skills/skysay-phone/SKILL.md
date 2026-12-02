@@ -15,7 +15,7 @@ Skysay is a hosted MCP server (`https://api.skysay.ai/mcp`, OAuth) that gives an
 - **Only your own workspace.** Leave `organization_id` out; it defaults to the connected workspace. Other workspaces are refused.
 - **An ID is not a result.** A call ID does not mean the call was answered; a message ID does not mean it was delivered; a number request does not mean the number is active. Check the status.
 - **Do not retry refusals.** `policy_blocked`, `live_blocked` and `needs_review` need a person to fix the named issue. Do not loop.
-- **Don't overpromise coverage.** Numbers are offered in 100+ countries, but channels differ by country and number type. Outside the US, Canada, UK and Mexico, outbound calls and SMS need carrier review. Check live data; never promise a channel.
+- **Don't overpromise coverage.** Numbers are offered in 100+ countries, but availability and channel support vary. Check the workspace's capabilities, the number and the destination; don't infer permission from a country list.
 
 ## 1. Connect and check the workspace
 
@@ -23,7 +23,7 @@ Skysay is a hosted MCP server (`https://api.skysay.ai/mcp`, OAuth) that gives an
 2. If a tool returns a `403` scope challenge (`InsufficientMcpScope`), tell the user which permission is missing (for example `calls:write`, `sms:send`, `numbers:write`, `wallet:write`) and ask them to reconnect and tick it on the Skysay consent screen.
 3. `get_capabilities` shows the workspace's channels, destinations, caps and usage.
 
-The $5 welcome credit is only for browser testing inside Skysay. It does not pay for numbers, phone calls or SMS, which need purchased funds.
+The one-time $5 welcome credit covers eligible authenticated browser calls and text to speech. Number setup and rental, telephone calls and SMS need purchased funds.
 
 ## 2. Get a number
 
@@ -36,8 +36,8 @@ The $5 welcome credit is only for browser testing inside Skysay. It does not pay
 ## 3. Place a call
 
 1. Confirm there is an active, outbound-capable caller number (`list_numbers`, `get_number_rules`) and a configured voice agent (`list_agents`, `get_agent`).
-2. Call `evaluate_outbound_policy` for the planned call to get the policy decision and cost.
-3. Show the user the caller number, recipient, the agent's task, and the expected cost. Wait for an explicit yes.
+2. Call `evaluate_outbound_policy` for the planned call. A policy decision isn't a final price or a guarantee that the call will be admitted. Use `get_coverage` for the applicable Skysay-managed phone-line rates and `get_agent_catalog` for the agent components. State assumptions (including duration), and do not invent a quote when pricing is unavailable.
+3. Show the caller number, recipient, agent's task, and estimated cost with its assumptions. If no estimate is available, say so and stop before dialling. Otherwise wait for the user's explicit yes.
 4. Call `create_outbound_call` once, recording the real approver and reason. On an uncertain response, check the existing call before trying again; never dial twice.
 5. Poll `get_call` until it reaches a terminal status, then report what happened. With `recordings:read`, `get_call_transcript` returns the transcript.
 
@@ -51,7 +51,7 @@ Only call numbers the user owns or people who agreed to be called. Follow AI-dis
 4. Call `send_sms` once. Do not auto-retry an ambiguous send; check `list_conversations` (`sms:read`) first.
 5. Report the delivery status. `live_blocked` means it was not sent and will not be sent later.
 
-Telemarketing, mass outreach, lead generation and other blocked categories are refused by policy.
+Don't use this skill for telemarketing, lead-generation or bulk texts. A category label or a successful policy check is not proof of recipient consent; respect the workspace's restrictions as well.
 
 ## 5. Check calls and messages
 
